@@ -7,3 +7,9 @@
 head {
     display: none;
 }
+
+.container {
+    display: flex;
+    width: 200px;
+    flex-wrap: wrap;
+}
