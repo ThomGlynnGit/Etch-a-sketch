@@ -5,13 +5,26 @@ function newCanvas(rows) {
         gridContainer.removeChild(gridContainer.lastChild)
     }
 
+    //row creation
     for(let i = 0; i < rows; ++i){
         let row = document.createElement("div")
-        row.className = "gridBox"
+        row.className = "gridRow"
         row.style.width = "494px"
         row.style.height = ((494 / rows) + "px")
         gridContainer.appendChild(row)
     }
+
+    let rowArray = document.querySelectorAll(".gridRow")
+
+    rowArray.forEach((elem) => {
+        for (let i = 0; i < rows; ++i){
+            let box = document.createElement("div")
+            box.className = "gridBox"
+            box.style.width = ((494 / rows) + "px")
+            box.style.height = ((494 / rows) + "px")
+            elem.appendChild(box)
+        }       
+    })
 }
 
 function draw() {
