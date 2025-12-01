@@ -42,8 +42,14 @@ const canvasBtn = document.querySelector("button")
 canvasBtn.addEventListener("click", (e) => {
     let rowsInput = prompt("Enter number of squares: ")
 
-    newCanvas(rowsInput)
-    draw()
+    if(rowsInput > 100){
+        alert("Number cannot be greater than 100")
+    } else if (rowsInput < 0){
+        alert("Number cannot be less than 0")
+    } else {
+        newCanvas(rowsInput)
+        draw()
+    }
 })
 
 
