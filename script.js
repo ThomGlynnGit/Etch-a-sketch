@@ -14,21 +14,23 @@ function newCanvas(squares) {
     }
 }
 
+function draw() {
+    let gridBoxArray = document.querySelectorAll(".gridBox")
+
+    gridBoxArray.forEach((elem) => {
+    elem.addEventListener("mouseover", () =>{
+    elem.style.backgroundColor = "red"
+    })
+})
+}
+
 const canvasBtn = document.querySelector("button")
 
 canvasBtn.addEventListener("click", (e) => {
     let squaresInput = prompt("Enter number of squares: ")
 
     newCanvas(squaresInput)
+    draw()
 })
 
-let gridBoxArray = document.querySelectorAll(".gridBox")
-
-console.log(gridBoxArray)
-
-gridBoxArray.forEach((elem) => {
-    elem.addEventListener("mouseover", () =>{
-        elem.style.backgroundColor = "red"
-    })
-})
 
