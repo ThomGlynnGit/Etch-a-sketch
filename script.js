@@ -1,16 +1,16 @@
 const gridContainer = document.querySelector(".container")
 
-function newCanvas(squares) {
+function newCanvas(rows) {
     while(gridContainer.firstChild){
         gridContainer.removeChild(gridContainer.lastChild)
     }
 
-    for(let i = 0; i < squares; i++){
-        let square = document.createElement("div")
-        square.className = "gridBox"
-        square.style.width = "50px"
-        square.style.height = "50px"
-        gridContainer.appendChild(square)
+    for(let i = 0; i < rows; ++i){
+        let row = document.createElement("div")
+        row.className = "gridBox"
+        row.style.width = "494px"
+        row.style.height = ((494 / rows) + "px")
+        gridContainer.appendChild(row)
     }
 }
 
@@ -18,18 +18,18 @@ function draw() {
     let gridBoxArray = document.querySelectorAll(".gridBox")
 
     gridBoxArray.forEach((elem) => {
-    elem.addEventListener("mouseover", () =>{
-    elem.style.backgroundColor = "red"
+        elem.addEventListener("mouseover", () =>{
+            elem.style.backgroundColor = "red"
+        })
     })
-})
 }
 
 const canvasBtn = document.querySelector("button")
 
 canvasBtn.addEventListener("click", (e) => {
-    let squaresInput = prompt("Enter number of squares: ")
+    let rowsInput = prompt("Enter number of squares: ")
 
-    newCanvas(squaresInput)
+    newCanvas(rowsInput)
     draw()
 })
 

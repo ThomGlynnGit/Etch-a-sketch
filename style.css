@@ -10,9 +10,16 @@ head {
 
 .container {
     display: flex;
-    width: 206px;
+    width: 500px;
+    height: 500px;
     flex-wrap: wrap;
     border-style: solid;
     border-color: black;
     flex: 1;
+    align-content: flex-start;
+    flex-direction: column;
+}
+
+.gridBox {
+    flex: 1 1 1;
 }
