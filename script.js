@@ -32,10 +32,20 @@ function draw() {
 
     gridBoxArray.forEach((elem) => {
         elem.addEventListener("mouseover", () =>{
-            elem.style.backgroundColor = "red"
+            elem.style.backgroundColor = "rgb(" + getRandomRGBString() + ")"
         })
     })
 }
+
+function getRandomRGBString(){
+    let r = Math.floor(Math.random() * 255)
+    let g = Math.floor(Math.random() * 255)
+    let b = Math.floor(Math.random() * 255)
+
+    return r + "," + g + "," + b
+}
+
+console.log(getRandomRGBString())
 
 const canvasBtn = document.querySelector("button")
 
