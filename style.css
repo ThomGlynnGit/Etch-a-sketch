@@ -22,4 +22,6 @@ head {
 
 .gridBox {
     flex: 1 1 1;
+    background-color: white;
+    opacity: 0.1
 }

@@ -31,11 +31,27 @@ function draw() {
     let gridBoxArray = document.querySelectorAll(".gridBox")
 
     gridBoxArray.forEach((elem) => {
-        elem.addEventListener("mouseover", () =>{
-            elem.style.backgroundColor = "rgb(" + getRandomRGBString() + ")"
+            elem.addEventListener("mouseover", () =>{
+                let elemStyle = window.getComputedStyle(elem)
+                let boxColour = elemStyle.getPropertyValue("background-color")
+
+                if (boxColour === "rgb(255, 255, 255)"){
+                    elem.style.backgroundColor = "rgb(" + getRandomRGBString() + ")"
+                } else {
+                    elem.addEventListener("mouseover", () =>{
+                    let boxOpacity = elemStyle.getPropertyValue("opacity")
+                    let boxOpacityInt = Number(boxOpacity)
+                    
+                    elem.style.opacity = (boxOpacityInt += 0.1)
+                    
+                    boxOpacityInt = 0.1
+                    boxOpacity = 0.1
+                })
+            }
         })
     })
 }
+
 
 function getRandomRGBString(){
     let r = Math.floor(Math.random() * 255)
